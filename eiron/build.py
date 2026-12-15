@@ -115,9 +115,10 @@ def book() -> str:
 
     L += ["---", "", "## 3. The distinction that does the work", "",
           DISCRIMINATOR, "",
-          "This is the only place in the table where two rows share a shape and "
-          "part on a single answer, and it is not a technicality. It is the whole "
-          "ethical content of the subject. Everything else here is taxonomy.",
+          "With a real meaning to recover underneath, this is where lying and "
+          "verbal irony part on a single answer, and it is not a technicality. "
+          "It is the whole ethical content of the subject. Everything else here "
+          "is taxonomy.",
           "", "---", "",
           "## 4. Cleverness, money, and wisdom", "",
           "*%s*" % wisdom.THESIS, ""]
@@ -174,8 +175,8 @@ blockquote{margin:10px 0;padding:7px 0 7px 14px;border-left:3px solid var(--hot)
 
 PAGE_JS = """
 // Same rule as eiron/engine.py. The data below is generated from the same
-// table, and tests/test_agreement.py runs this file against the Python engine
-// on hundreds of random inputs to prove the two cannot drift apart.
+// table, and tests/test_agreement.py runs the script build.page() writes
+// against the Python engine on hundreds of random inputs to catch any drift.
 var A = {};
 function setFace(key, face, btn){
   A[key] = face;
@@ -282,7 +283,8 @@ and the engine will not turn it into a yes.</p>
 
 <p class="foot">One file. No network, no storage, no model. Search it for
 <code>fetch(</code> and you will not find one. Generated from
-<code>eiron/kinds.py</code> by <code>python -m eiron build</code>.</p>
+<code>eiron/kinds.py</code> and <code>eiron/wisdom.py</code> by
+<code>python -m eiron build</code>.</p>
 </main>
 <script>var KINDS={kinds_js};var QT={qt_js};{PAGE_JS}render();</script>
 </body></html>

@@ -4,9 +4,9 @@ Give it answers, get back which names apply, which are blocked by something you
 do not know, and which are ruled out and by exactly which answer.
 
 The rule that matters: an answer of U does not become a guess. If a kind's
-signature needs an answer you have marked unknown, that kind comes back
-UNDECIDED and says which question would settle it. A verdict this engine cannot
-reach is reported as unreached, never as a no.
+signature needs an answer you have marked unknown, and no other answer rules it
+out, that kind comes back UNDECIDED and says which question would settle it. A
+verdict this engine cannot reach is reported as unreached, never as a no.
 """
 
 from __future__ import annotations
@@ -89,7 +89,8 @@ def summary(result: dict) -> str:
 # code can see it and not only the prose.
 DISCRIMINATOR = (
     "A lie and verbal irony have the same shape: said one thing, meant another. "
-    "They differ by one answer only. The lie needs the gap to go unnoticed. The "
-    "irony needs it noticed. Intent to be caught is the whole boundary between "
-    "deceiving someone and telling them something."
+    "When one real meaning can be recovered underneath, they differ by one "
+    "answer only. The lie needs the gap to go unnoticed. The irony needs it "
+    "noticed. Intent to be caught is the whole boundary between deceiving "
+    "someone and telling them something."
 )

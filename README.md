@@ -2,6 +2,9 @@
 
 A decision engine for irony, and the paper it generates.
 
+It is for anyone who wants to check which kind of irony a case is without
+guessing at what they do not know.
+
 Open `index.html`. One file, offline, no network, no storage, no model. Answer
 what you can about a case, leave the rest unknown, and it tells you which names
 apply, which are undecided, and which are ruled out and by exactly which answer.
@@ -18,35 +21,56 @@ built on top of that accusation, and most arguments about irony are really
 arguments about which sense is in play.
 
 So the point here is not to be clever about irony. It is to make the
-distinctions checkable, so a person can answer eleven plain questions and find
+distinctions checkable, so a person can answer ten plain questions and find
 out what they are actually looking at.
 
 ## Unknown is an answer
 
 Faces are `1`, `0`, and `U`. If a kind's signature needs an answer you marked
-unknown, that kind comes back **undecided**, naming the question that would
-settle it. It never becomes a yes.
+unknown, and no other answer already rules it out, that kind comes back
+**undecided**, naming the question that would settle it. It never becomes a
+yes.
 
 That is not a technicality, it is the argument. A system with only true and
 false has to answer every question, so it answers some of them falsely.
 
 ## The one distinction that does the work
 
-A lie and verbal irony have the same shape: said one thing, meant another. They
-differ by a single answer. **The lie needs the gap to go unnoticed. The irony
-needs it noticed.** Intent to be caught is the whole boundary between deceiving
-someone and telling them something.
+A lie and verbal irony have the same shape: said one thing, meant another. When
+one real meaning can be recovered underneath, they differ by a single answer.
+**The lie needs the gap to go unnoticed. The irony needs it noticed.** Intent to
+be caught is the whole boundary between deceiving someone and telling them
+something.
 
 Everything else in the table is taxonomy. That line is the ethics.
 
 ## Use it
 
+`index.html` needs only a web browser. The commands need Python 3 and no extra
+packages. There is nothing to install. Run them from the repository folder.
+
 ```
 python -m eiron build     regenerate IRON-PAPER.md and index.html
 python -m eiron ask       sort one case at the prompt
 python -m eiron table     print the taxonomy
-python -m pytest tests/   prove the page and the engine agree
 ```
+
+## Limits
+
+The table is not claimed to be complete. `ask` lists the kinds that apply and
+the undecided ones, not the ruled out ones. At its prompt, type `y` or `n` in
+lowercase, or press enter for unknown. A capital `Y` stops it with an error.
+
+## Run the tests
+
+```
+python tests/test_agreement.py   check that the page and the engine agree
+python -m pytest tests/          run every test (needs pytest)
+```
+
+The tests that compare the page with the engine need `node` on `PATH` and are
+skipped without it. The proof test also needs a LeadKit checkout, named by
+`LEADKIT_HOME` or placed beside this folder, and is skipped without one.
 
 ## The tests are the interesting part
 
@@ -69,10 +93,12 @@ subject of the paper happening to the paper.
 ## Layout
 
 ```
-eiron/kinds.py     the table. Everything else is generated from it.
+eiron/kinds.py     the table. The paper and the page are generated from it.
 eiron/engine.py    the decision procedure. 1 / 0 / U.
 eiron/wisdom.py    cleverness, money, and what wisdom is.
 eiron/build.py     writes the paper and the page.
+eiron/__main__.py  the build, ask and table commands.
+PROOF.idm          a short proof about interval width, for LeadKit.
 tests/             proves the two implementations agree.
 IRON-PAPER.md      generated
 index.html         generated

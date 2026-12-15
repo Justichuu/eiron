@@ -1,4 +1,4 @@
-"""The taxonomy. One table, and everything else is generated from it.
+"""The taxonomy. One table, and the paper and the page are generated from it.
 
 Each kind of irony is defined by a signature: the answers that must hold for
 that name to apply. A signature is not a vibe. It is a set of yes/no conditions

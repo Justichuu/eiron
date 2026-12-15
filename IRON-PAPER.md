@@ -164,9 +164,9 @@ Meaning it, in an age where meaning it reads as a move. Sincerity becomes the tr
 
 ## 3. The distinction that does the work
 
-A lie and verbal irony have the same shape: said one thing, meant another. They differ by one answer only. The lie needs the gap to go unnoticed. The irony needs it noticed. Intent to be caught is the whole boundary between deceiving someone and telling them something.
+A lie and verbal irony have the same shape: said one thing, meant another. When one real meaning can be recovered underneath, they differ by one answer only. The lie needs the gap to go unnoticed. The irony needs it noticed. Intent to be caught is the whole boundary between deceiving someone and telling them something.
 
-This is the only place in the table where two rows share a shape and part on a single answer, and it is not a technicality. It is the whole ethical content of the subject. Everything else here is taxonomy.
+With a real meaning to recover underneath, this is where lying and verbal irony part on a single answer, and it is not a technicality. It is the whole ethical content of the subject. Everything else here is taxonomy.
 
 ---
 
