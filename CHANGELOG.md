@@ -11,10 +11,12 @@ Not checked says what was not, and the one thing that would settle it.
 
 ### Changed
 
+- 2026-12-17: Tests for answer parsing, sorting, the command line, and a check that the committed paper and page match the build. A workflow runs the tests on Linux and Windows. [W] local run, 17 passed; the workflow has not run yet.
 - 2026-12-14: README says who this is for, what it needs, its limits and how to run the tests, and lists two more files in the layout. [R]
 
 ### Fixed
 
+- 2026-12-17: `ask` accepts `Y`, `N` and `U` in any case, and asks again on any other answer instead of stopping with an error after the last question. [W] piped run before and after.
 - 2026-12-14: README says there are ten questions, not eleven. [R]
 - 2026-12-14: README, paper and page say a lie and verbal irony differ by one answer when a real meaning can be recovered underneath. The paper no longer calls this the only such place in the table. [R]
 - 2026-12-14: README and engine notes say an unknown answer leaves a kind undecided only when no other answer rules it out. [R]
