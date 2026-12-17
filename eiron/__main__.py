@@ -4,7 +4,7 @@ from __future__ import annotations
 import sys
 
 from . import build
-from .engine import DISCRIMINATOR, classify, summary
+from .engine import DISCRIMINATOR, classify, parse_face, summary
 from .kinds import KINDS, QUESTIONS
 
 
@@ -12,7 +12,12 @@ def ask() -> int:
     print("Answer y, n, or press enter for unknown.\n")
     answers = {}
     for key, text in QUESTIONS:
-        answers[key] = input("  %s [y/n/enter] " % text).strip() or "U"
+        while True:
+            try:
+                answers[key] = parse_face(input("  %s [y/n/enter] " % text))
+                break
+            except ValueError as e:
+                print("  " + str(e))
     r = classify(answers)
     print("\n" + summary(r) + "\n")
     for v in r["applies"]:

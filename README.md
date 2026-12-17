@@ -59,7 +59,7 @@ python -m eiron table     print the taxonomy
 
 The table is not claimed to be complete. `ask` lists the kinds that apply and
 the undecided ones, not the ruled out ones. At its prompt, type `y` or `n` in
-lowercase, or press enter for unknown. A capital `Y` stops it with an error.
+any case, or press enter for unknown. Any other answer is asked again.
 
 ## Run the tests
 

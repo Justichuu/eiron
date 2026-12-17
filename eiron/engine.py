@@ -20,12 +20,14 @@ FACES = (TRUE, FALSE, UNKNOWN)
 
 
 def parse_face(value) -> int | str:
-    """Accept 1/0/U in the shapes a person actually types."""
+    """Accept 1/0/U in the shapes a person actually types, in any case."""
+    if isinstance(value, str):
+        value = value.strip().lower()
     if value in (1, "1", True, "y", "yes", "t", "true"):
         return TRUE
     if value in (0, "0", False, "n", "no", "f", "false"):
         return FALSE
-    if value in ("U", "u", None, "", "?", "unknown"):
+    if value in ("u", None, "", "?", "unknown"):
         return UNKNOWN
     raise ValueError("A face is 1, 0, or U. Got: %r" % (value,))
 
